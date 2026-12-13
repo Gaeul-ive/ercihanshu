@@ -1,0 +1,30 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Node (if someone runs npm here later)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Python (if someone runs python -m http.server)
+__pycache__/
+*.pyc
+
+# Logs
+*.log
+
+# Env (no .env needed for static site)
+.env
+.env.*
+
+# Build outputs (none, but just in case)
+dist-build/
+.output/
