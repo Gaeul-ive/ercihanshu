@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="人教版九年级上册《二次函数》3D 交互课件：参数实验、方程求根、真实场景、最值工坊与高中衔接。">
+  <title>二次函数实验室 · 3D 交互课件</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="ambient ambient-a" aria-hidden="true"></div>
+  <div class="ambient ambient-b" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- ================= 顶部导航 ================= -->
+    <header class="topbar">
+      <a class="brand" href="#basics" data-go-view="basics" aria-label="返回函数基础">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 44 44" fill="none">
+            <path d="M7 33C12 33 14.5 11 22 11s10 22 15 22" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="22" cy="11" r="3" fill="currentColor"/>
+            <path d="M7 33h30" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".35"/>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-kicker">QUADRATIC LAB · 3D</span>
+          <span class="brand-title">二次函数实验室</span>
+        </span>
+      </a>
+
+      <nav class="chapter-nav" aria-label="章节导航">
+        <button class="nav-btn is-active" data-view="basics"><span class="nav-num">01</span><span>函数基础</span></button>
+        <button class="nav-btn" data-view="roots"><span class="nav-num">02</span><span>方程关联</span></button>
+        <button class="nav-btn" data-view="scenes"><span class="nav-num">03</span><span>真实场景</span></button>
+        <button class="nav-btn" data-view="extension"><span class="nav-num">04</span><span>拓展工坊</span></button>
+        <button class="nav-btn" data-view="highschool"><span class="nav-num">05</span><span>高中衔接</span></button>
+      </nav>
+
+      <div class="top-actions">
+        <span class="grade-chip"><i></i>人教版 · 九上</span>
+        <button class="icon-btn" id="btn-fullscreen" type="button" aria-label="全屏教学">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <span>全屏</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="main" id="main-content">
+
+      <!-- ============================================================
+           01 · 函数基础
+      ============================================================= -->
+      <section class="view is-active" id="view-basics">
+        <div class="view-head">
+          <div class="view-head-copy">
+            <span class="eyebrow"><i></i>22.1 · 图象与性质</span>
+            <h1>把抛物线，<em>握在手里。</em></h1>
+            <p>拖动 a、h、k，观察开口、宽窄与平移。再跟随配方，把一般式化为顶点式。</p>
+          </div>
+          <div class="head-tags">
+            <span>参数驱动</span><span>顶点式</span><span>配方法</span>
+          </div>
+        </div>
+
+        <section class="module-panel is-visible" data-module="basics">
+          <div class="studio">
+            <div class="scene-panel panel">
+              <div class="scene-glow" aria-hidden="true"></div>
+              <div class="three-stage" id="stage-basics"></div>
+
+              <div class="scene-topline">
+                <span class="live-badge"><i class="live-dot"></i>实时 3D · 参数驱动</span>
+                <button class="mini-btn" id="basics-reset" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2.3 7.7M4 4v6h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  重置视角
+                </button>
+              </div>
+
+              <div class="scene-formula glass" id="basics-live-eq" aria-live="polite"></div>
+
+              <div class="scene-metrics">
+                <div class="metric"><span>开口</span><strong id="basics-opening">向上</strong></div>
+                <div class="metric"><span>对称轴</span><strong id="basics-axis">x = 0</strong></div>
+                <div class="metric"><span>顶点 V</span><strong id="basics-vertex">(0, 0)</strong></div>
+              </div>
+
+              <div class="scene-legend">
+                <span><i class="legend-dot legend-teal"></i>当前抛物线</span>
+                <span><i class="legend-dash"></i>基准 y = ax²</span>
+              </div>
+
+              <div class="stage-hint">拖动旋转 · 滚轮缩放 · 右键平移</div>
+            </div>
+
+
+            <aside class="teach-panel panel">
+              <div class="teach-intro">
+                <div>
+                  <span class="mini-label">PARAMETER CONTROL</span>
+                  <h2>参数控制台</h2>
+                </div>
+                <span class="unit-chip">y = a(x−h)² + k</span>
+              </div>
+
+
+              <div class="card">
+                <div class="card-head">
+                  <div>
+                    <span class="mini-label">TWO FORMS</span>
+                    <h3>两种表达，同一图象</h3>
+                  </div>
+                  <span class="status-chip tone-teal">实时联动</span>
+                </div>
+
+                <div class="form-row">
+                  <span class="form-tag">顶点式</span>
+                  <div class="formula-box" id="basics-vertex-eq"></div>
+                </div>
+                <div class="form-row">
+                  <span class="form-tag">一般式</span>
+                  <div class="formula-box" id="basics-general-eq"></div>
+                </div>
+
+                <button class="link-btn" id="basics-derive-toggle" type="button" aria-expanded="false">
+                  展开配方过程
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m8 10 4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+
+                <div class="derivation" id="basics-steps"></div>
+              </div>
+
+
+              <div class="card ctrl-grid">
+                <div class="control-row">
+                  <div class="control-label">
+                    <span class="ctrl-name"><i class="ctrl-dot dot-a"></i>二次项系数 a</span>
+                    <output class="ctrl-value" id="basics-a-val">1.0</output>
+                  </div>
+                  <input class="range" id="basics-a" type="range" min="-2" max="2" step="0.1" value="1" aria-label="二次项系数 a">
+                  <div class="range-scale"><span>−2</span><span>0</span><span>2</span></div>
+                </div>
+
+                <div class="control-row">
+                  <div class="control-label">
+                    <span class="ctrl-name"><i class="ctrl-dot dot-h"></i>横向平移 h</span>
+                    <output class="ctrl-value" id="basics-h-val">0.0</output>
+                  </div>
+                  <input class="range" id="basics-h" type="range" min="-4" max="4" step="0.1" value="0" aria-label="横向平移 h">
+                  <div class="range-scale"><span>左移 −4</span><span>0</span><span>右移 4</span></div>
+                </div>
+
+                <div class="control-row span-full">
+                  <div class="control-label">
+                    <span class="ctrl-name"><i class="ctrl-dot dot-k"></i>纵向平移 k</span>
+                    <output class="ctrl-value" id="basics-k-val">0.0</output>
+                  </div>
+                  <input class="range" id="basics-k" type="range" min="-4" max="4" step="0.1" value="0" aria-label="纵向平移 k">
+                  <div class="range-scale"><span>下移 −4</span><span>0</span><span>上移 4</span></div>
+                </div>
+
+                <div class="preset-row" aria-label="参数预设">
+                  <button class="chip-btn basics-preset is-active" data-a="1" data-h="0" data-k="0">标准</button>
+                  <button class="chip-btn basics-preset" data-a="-1.6" data-h="0" data-k="0">翻口变窄</button>
+                  <button class="chip-btn basics-preset" data-a="0.8" data-h="2" data-k="2">右上平移</button>
+                  <button class="chip-btn basics-preset" data-a="0.4" data-h="-2.5" data-k="-2">宽口左下</button>
+                </div>
+
+                <div class="inline-actions">
+                  <button class="btn btn-primary btn-sm" id="basics-play" type="button">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m8 5 11 7-11 7V5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+                    演示平移
+                  </button>
+                  <label class="switch-label">
+                    <input id="basics-ghost" type="checkbox">
+                    <span class="switch"></span>
+                    显示基准抛物线
+                  </label>
+                </div>
+              </div>
+
+
+              <div class="card insight-card">
+                <span class="mini-label">OBSERVATION</span>
+                <p id="basics-note">a 决定开口方向与宽窄，h、k 决定顶点位置。先改变 a，再改变 h、k，图象会怎样移动？</p>
+              </div>
+            </aside>
+          </div>
+        </section>
+      </section>
+
+      <!-- ============================================================
+           02 · 方程关联
+      ============================================================= -->
+      <section class="view" id="view-roots">
+        <div class="view-head">
+          <div class="view-head-copy">
+            <span class="eyebrow"><i></i>22.2 · 函数与一元二次方程</span>
+            <h1>一条水平线，<em>切开所有根。</em></h1>
+            <p>让割线 y = m 上下扫描抛物线：两个交点、一个交点、没有交点，对应方程的三种根的情况。</p>
+          </div>
+          <div class="head-tags">
+            <span>交点 ⇄ 实根</span><span>判别式</span><span>二分逼近</span>
+          </div>
+        </div>
+
+        <section class="module-panel is-visible" data-module="roots">
+          <div class="studio">
+            <div class="scene-panel panel">
+              <div class="scene-glow scene-glow-warm" aria-hidden="true"></div>
+              <div class="three-stage" id="stage-roots"></div>
+
+              <div class="scene-topline">
+                <span class="live-badge"><i class="live-dot"></i>光切实验</span>
+                <button class="mini-btn" id="roots-reset" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2.3 7.7M4 4v6h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  重置视角
+                </button>
+              </div>
+
+              <div class="scene-formula glass" id="roots-case-chip">两个交点 · 两个不相等实根</div>
+
+              <div class="scene-metrics">
+                <div class="metric"><span>左根 x₁</span><strong id="roots-hud-x1">—</strong></div>
+                <div class="metric"><span>右根 x₂</span><strong id="roots-hud-x2">—</strong></div>
+                <div class="metric"><span>交点个数</span><strong id="roots-hud-count">2</strong></div>
+              </div>
+
+              <div class="bisect-hud">
+                <span class="mini-label">BISECTION</span>
+                <strong id="roots-interval-len">区间宽度 —</strong>
+                <span>橙色竖线为正在逼近的根</span>
+              </div>
+
+              <div class="stage-hint">拖动旋转 · 观察割线与抛物线的交点</div>
+            </div>
+
+            <aside class="teach-panel panel">
+              <div class="teach-intro">
+                <div>
+                  <span class="mini-label">SPLIT LAB</span>
+                  <h2>割线与实根</h2>
+                </div>
+                <span class="unit-chip">y = a(x−h)² + k</span>
+              </div>
+
+
+              <div class="card">
+                <div class="card-head">
+                  <div>
+                    <span class="mini-label">ROOTS</span>
+                    <h3>交点 ⇄ 方程实根</h3>
+                  </div>
+                  <span class="status-chip tone-amber" id="roots-count">2 个交点</span>
+                </div>
+                <div class="formula-box formula-center" id="roots-equation"></div>
+                <div class="data-strip">
+                  <div><span>判别式 Δ</span><strong id="roots-delta">0</strong></div>
+                  <div><span>实根</span><strong id="roots-roots">—</strong></div>
+                </div>
+                <p class="muted-note" id="roots-case-text">割线与抛物线有两个交点，对应方程有两个不相等的实根。</p>
+              </div>
+
+
+              <div class="card ctrl-grid">
+                <div class="control-row compact">
+                  <div class="control-label"><span class="ctrl-name"><i class="ctrl-dot dot-a"></i>开口参数 a</span><output class="ctrl-value" id="roots-a-val">1.0</output></div>
+                  <input class="range" id="roots-a" type="range" min="-2" max="2" step="0.1" value="1" aria-label="开口参数 a">
+                </div>
+                <div class="control-row compact">
+                  <div class="control-label"><span class="ctrl-name"><i class="ctrl-dot dot-h"></i>横向平移 h</span><output class="ctrl-value" id="roots-h-val">0.0</output></div>
+                  <input class="range" id="roots-h" type="range" min="-3" max="3" step="0.1" value="0" aria-label="横向平移 h">
+                </div>
+                <div class="control-row compact">
+                  <div class="control-label"><span class="ctrl-name"><i class="ctrl-dot dot-k"></i>顶点纵坐标 k</span><output class="ctrl-value" id="roots-k-val">−2.0</output></div>
+                  <input class="range" id="roots-k" type="range" min="-5" max="5" step="0.1" value="-2" aria-label="顶点纵坐标 k">
+                </div>
+                <div class="control-row compact">
+                  <div class="control-label"><span class="ctrl-name"><i class="ctrl-dot dot-m"></i>割线高度 m</span><output class="ctrl-value" id="roots-m-val">0.0</output></div>
+                  <input class="range range-amber" id="roots-m" type="range" min="-5" max="5" step="0.1" value="0" aria-label="割线高度 m">
+                </div>
+                <div class="preset-row">
+                  <button class="chip-btn roots-case-preset" data-case="two" type="button">两个交点</button>
+                  <button class="chip-btn roots-case-preset" data-case="one" type="button">一个交点</button>
+                  <button class="chip-btn roots-case-preset" data-case="none" type="button">没有交点</button>
+                </div>
+              </div>
+
+
+              <div class="card bisect-card">
+                <div class="card-head">
+                  <div>
+                    <span class="mini-label">STEP BY STEP</span>
+                    <h3>逐步逼近根</h3>
+                  </div>
+                  <div class="segmented mini-seg" id="roots-target" role="group" aria-label="选择逼近的根">
+                    <button class="seg-btn is-active" data-side="left" type="button">左根</button>
+                    <button class="seg-btn" data-side="right" type="button">右根</button>
+                  </div>
+                </div>
+
+                <div class="bisect-top">
+                  <div class="estimate-strip">
+                    <div>
+                      <span>当前近似值</span>
+                      <strong id="roots-bisect-estimate">—</strong>
+                    </div>
+                    <div class="estimate-error">
+                      <span>误差</span>
+                      <strong id="roots-bisect-error">—</strong>
+                    </div>
+                  </div>
+
+                  <div class="inline-actions">
+                    <button class="btn btn-primary btn-sm" id="roots-bisect-next" type="button">下一步</button>
+                    <button class="btn btn-ghost btn-sm" id="roots-bisect-auto" type="button">自动逼近</button>
+                    <button class="btn btn-ghost btn-sm" id="roots-bisect-reset" type="button">重置</button>
+                  </div>
+                </div>
+
+                <div class="table-wrap">
+                  <table class="step-table">
+                    <thead><tr><th>步</th><th>区间 [l, r]</th><th>中点 c</th><th>f(c)</th></tr></thead>
+                    <tbody id="roots-table-body"></tbody>
+                  </table>
+                </div>
+                <p class="bisect-status" id="roots-bisect-status">改变割线 m，观察交点与根的对应关系。</p>
+              </div>
+            </aside>
+          </div>
+        </section>
+      </section>
+
+      <!-- ============================================================
+           03 · 真实场景
+      ============================================================= -->
+      <section class="view" id="view-scenes">
+        <div class="view-head">
+          <div class="view-head-copy">
+            <span class="eyebrow"><i></i>22.3 · 实际问题与二次函数</span>
+            <h1>让抛物线，<em>离开纸面。</em></h1>
+            <p>投篮与拱桥：参数一改，轨迹和结果立刻改变。数学不是答案，是正在发生的现场。</p>
+          </div>
+          <nav class="subnav" aria-label="真实场景切换">
+            <button class="sub-btn is-active" data-panel="basketball" type="button"><span>01</span>投篮挑战</button>
+            <button class="sub-btn" data-panel="bridge" type="button"><span>02</span>拱桥通行</button>
+          </nav>
+        </div>
+
+        <!-- 投篮 -->
+        <section class="module-panel is-visible" data-module="basketball">
+          <section class="problem-band" aria-label="题目">
+            <div class="problem-band-head">
+              <span class="mini-label">PROBLEM</span>
+              <span class="problem-band-title">题目</span>
+            </div>
+            <div class="problem-body">
+              <p>篮球运动员在距篮筐正下方 5.2 m 处出手，出手点高 2.0 m，篮筐中心高 3.05 m。篮球的运动轨迹可看作抛物线，忽略空气阻力。</p>
+              <p>建立直角坐标系，写出篮球高度 $y$ 与水平距离 $x$ 的函数关系，并判断不同出手角度和速度下能否命中。</p>
+              <p class="problem-task">实验：调节出手角 $\theta$ 与初速度 $v_0$，让篮球在下降阶段穿过篮筐中心。</p>
+            </div>
+          </section>
+
+          <div class="studio">
+            <div class="scene-panel panel">
+              <div class="scene-glow scene-glow-court" aria-hidden="true"></div>
+              <div class="three-stage" id="stage-basketball"></div>
+
+              <div class="scene-topline">
+                <span class="live-badge"><i class="live-dot"></i>投篮问题</span>
+                <button class="mini-btn" id="bball-view" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2.3 7.7M4 4v6h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  重置视角
+                </button>
+              </div>
+
+              <div class="scene-formula glass" id="bball-stage-status">调整参数，观察轨迹是否能穿过篮筐</div>
+
+              <div class="scene-metrics">
+                <div class="metric"><span>出手角 θ</span><strong id="bball-hud-angle">52°</strong></div>
+                <div class="metric"><span>出手速度 v₀</span><strong id="bball-hud-speed">7.9 m/s</strong></div>
+                <div class="metric"><span>预计筐口高度</span><strong id="bball-hud-y">3.05 m</strong></div>
+              </div>
+
+              <div class="scene-legend">
+                <span><i class="legend-dot legend-amber"></i>实际飞行</span>
+                <span><i class="legend-dash"></i>预测轨迹</span>
+              </div>
+
+              <div class="stage-hint">篮筐高 3.05 m · 水平距离 5.2 m · 重力加速度取 9.8 m/s²</div>
+            </div>
+
+            <aside class="teach-panel panel">
+              <div class="teach-intro">
+                <div>
+                  <span class="mini-label">SHOT LAB</span>
+                  <h2>投篮参数台</h2>
+                </div>
+                <span class="unit-chip">g = 9.8 m/s²</span>
+              </div>
+
+
+
+              <div class="teach-duo duo-bball">
+              <div class="card">
+                <div class="card-head">
+                  <div>
+                    <span class="mini-label">TRAJECTORY</span>
+                    <h3>轨迹方程</h3>
+                  </div>
+                  <span class="status-chip" id="bball-status-badge">待出手</span>
+                </div>
+                <div class="formula-box formula-center" id="bball-live-formula"></div>
+                <div class="stat-grid">
+                  <div><span>到达筐口高度</span><strong id="bball-pred-y">—</strong></div>
+                  <div><span>飞行时间</span><strong id="bball-flight-time">—</strong></div>
+                  <div><span>最高点</span><strong id="bball-max-height">—</strong></div>
+                  <div><span>入筐竖直速度</span><strong id="bball-entry-vy">—</strong></div>
+                </div>
+                <p class="muted-note" id="bball-shot-note">当球心高度与 3.05 m 相差不超过 0.15 m，且球在下落时穿过筐口，才算命中。</p>
+              </div>
+
+
+              <div class="teach-stack">
+              <div class="card">
+                <div class="control-row">
+                  <div class="control-label"><span class="ctrl-name"><i class="ctrl-dot dot-a"></i>出手角度 θ</span><output class="ctrl-value" id="bball-angle-val">52°</output></div>
+                  <input class="range" id="bball-angle" type="range" min="10" max="80" step="1" value="52" aria-label="出手角度">
+                  <div class="range-scale"><span>10°</span><span>45°</span><span>80°</span></div>
+                </div>
+                <div class="control-row">
+                  <div class="control-label"><span class="ctrl-name"><i class="ctrl-dot dot-k"></i>出手速度 v₀</span><output class="ctrl-value" id="bball-speed-val">7.9 m/s</output></div>
+                  <input class="range" id="bball-speed" type="range" min="5" max="12" step="0.1" value="7.9" aria-label="出手速度">
+                </div>
+                <div class="control-row">
+                  <div class="control-label"><span class="ctrl-name"><i class="ctrl-dot dot-h"></i>出手点高度 y₀</span><output class="ctrl-value" id="bball-height-val">2.00 m</output></div>
+                  <input class="range" id="bball-height" type="range" min="1.6" max="2.4" step="0.05" value="2" aria-label="出手点高度">
+                </div>
+
+                <div class="inline-actions action-wrap">
+                  <button class="btn btn-primary" id="bball-shoot" type="button">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    出手投篮
+                  </button>
+                  <button class="btn btn-amber" id="bball-auto" type="button">自动瞄准</button>
+                </div>
+              </div>
+
+
+              <div class="card insight-card">
+                <span class="mini-label">MODEL</span>
+                <p>忽略空气阻力，水平方向匀速，竖直方向匀变速。参数改变时，顶点式轨迹、筐口高度与飞行时间会同步更新。</p>
+              </div>
+              </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- 拱桥 -->
+        <section class="module-panel" data-module="bridge">
+          <section class="problem-band" aria-label="题目">
+            <div class="problem-band-head">
+              <span class="mini-label">PROBLEM</span>
+              <span class="problem-band-title">题目</span>
+            </div>
+            <div class="problem-body">
+              <p>一座抛物线形拱桥，当拱顶离水面 2 m 时，水面宽 4 m。水面下降 1 m 后，水面宽度增加多少？</p>
+              <p class="problem-task">实验：本场景用截面 $y=5.6-0.22x^2$ 延伸研究水位上涨后的通航净空；调节水位与船高，判断船能否通过。</p>
+            </div>
+          </section>
+
+          <div class="studio">
+            <div class="scene-panel panel">
+              <div class="scene-glow scene-glow-water" aria-hidden="true"></div>
+              <div class="three-stage" id="stage-bridge"></div>
+
+              <div class="scene-topline">
+                <span class="live-badge"><i class="live-dot"></i>暴雨涨水 · 通航实验</span>
+                <button class="mini-btn" id="bridge-view" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2.3 7.7M4 4v6h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  重置视角
+                </button>
+              </div>
+
+              <div class="scene-formula glass" id="bridge-status">等待出航 · 净空充足</div>
+
+              <div class="scene-metrics">
+                <div class="metric"><span>当前水位</span><strong id="bridge-hud-water">0.90 m</strong></div>
+                <div class="metric"><span>拱下净空</span><strong id="bridge-hud-clearance">4.62 m</strong></div>
+                <div class="metric"><span>船体总高</span><strong id="bridge-hud-boat">3.40 m</strong></div>
+              </div>
+
+              <div class="scene-legend">
+                <span><i class="legend-dot legend-teal"></i>安全净空</span>
+                <span><i class="legend-dot legend-coral"></i>碰撞风险</span>
+              </div>
+
+              <div class="stage-hint">桥拱截面：y = 5.6 − 0.22x²（−4.6 ≤ x ≤ 4.6）｜坐标轴以水面为原点，h 为离水面高度</div>
+            </div>
+
+            <aside class="teach-panel panel">
+              <div class="teach-intro">
+                <div>
+                  <span class="mini-label">FLOOD LAB</span>
+                  <h2>拱桥通航</h2>
+                </div>
+                <span class="unit-chip">安全条件 d &gt; H</span>
+              </div>
+
+
+              <div class="card">
+                <div class="card-head">
+                  <div>
+                    <span class="mini-label">CLEARANCE</span>
+                    <h3>净空判定</h3>
+                  </div>
+                  <span class="status-chip tone-teal" id="bridge-result">可以通行</span>
+                </div>
+                <div class="formula-box formula-center" id="bridge-formula"></div>
+                <div class="stat-grid">
+                  <div><span>船缘处拱高</span><strong id="bridge-arch-y">5.52 m</strong></div>
+                  <div><span>实时净空 d</span><strong id="bridge-clearance">4.62 m</strong></div>
+                  <div><span>船体高度 H</span><strong id="bridge-boat-height">3.40 m</strong></div>
+                  <div><span>安全余量</span><strong id="bridge-margin">+1.22 m</strong></div>
+                </div>
+                <p class="muted-note" id="bridge-note">船从桥洞航道中央通过。若水位上涨使净空小于船体总高，船将停在桥外。</p>
+              </div>
+
+
+              <div class="teach-duo">
+              <div class="card">
+                <div class="control-row">
+                  <div class="control-label"><span class="ctrl-name"><i class="ctrl-dot dot-water"></i>水位高度 w</span><output class="ctrl-value" id="bridge-water-val">0.90 m</output></div>
+                  <input class="range range-blue" id="bridge-water" type="range" min="0.2" max="3.2" step="0.05" value="0.9" aria-label="水位高度">
+                  <div class="range-scale"><span>0.2 m</span><span>安全</span><span>3.2 m</span></div>
+                </div>
+                <div class="control-row">
+                  <div class="control-label"><span class="ctrl-name"><i class="ctrl-dot dot-a"></i>船体总高 H</span><output class="ctrl-value" id="bridge-boat-val">3.40 m</output></div>
+                  <input class="range" id="bridge-boat" type="range" min="1.8" max="4.2" step="0.05" value="3.4" aria-label="船体总高">
+                </div>
+                <div class="control-row">
+                  <div class="control-label"><span class="ctrl-name"><i class="ctrl-dot dot-k"></i>航道横向偏移 x</span><output class="ctrl-value" id="bridge-lane-val">0.00 m</output></div>
+                  <input class="range range-amber" id="bridge-lane" type="range" min="-2.2" max="2.2" step="0.1" value="0" aria-label="航道横向偏移">
+                  <div class="range-scale"><span>偏左 −2.2</span><span>桥洞中心</span><span>偏右 2.2</span></div>
+                </div>
+
+                <div class="inline-actions action-wrap">
+                  <button class="btn btn-primary" id="bridge-storm" type="button">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 14a4 4 0 0 1-.4-8A5.5 5.5 0 0 1 17.4 7 3.5 3.5 0 0 1 17 14H7Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8 17-1 3m5-3-1 3m5-3-1 3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                    暴雨演示
+                  </button>
+                  <button class="btn btn-ghost" id="bridge-sail" type="button">单次通航</button>
+                  <button class="btn btn-ghost btn-sm" id="bridge-reset" type="button">重置</button>
+                </div>
+              </div>
+
+
+              <div class="card insight-card">
+                <span class="mini-label">OBSERVATION</span>
+                <p>拱高随横坐标按二次函数变化；水位上涨会整体抬高水面，净空随之减小。船体按长方体处理，判定时取船体外侧上缘的净空。寻找“临界水位”，正是解一元二次方程的过程。</p>
+              </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+      </section>
+
+      <!-- ============================================================
+           04 · 拓展工坊
+      ============================================================= -->
+      <section class="view" id="view-extension">
+        <div class="view-head">
+          <div class="view-head-copy">
+            <span class="eyebrow"><i></i>LAB · 时间与最值</span>
+            <h1>同一条曲线，<em>不同的故事。</em></h1>
+            <p>时间轴上看 h-t 图像如何对应真实运动；最值工坊里，用抛物线求出生活中的最优方案。</p>
+          </div>
+          <nav class="subnav" aria-label="拓展工坊切换">
+            <button class="sub-btn is-active" data-panel="timeline" type="button"><span>01</span>时间轴实验室</button>
+            <button class="sub-btn" data-panel="optimize" type="button"><span>02</span>最值工坊</button>
+          </nav>
+        </div>
+
+        <!-- 时间轴 -->
+        <section class="module-panel is-visible" data-module="timeline">
+          <section class="problem-band" aria-label="题目">
+            <div class="problem-band-head">
+              <span class="mini-label">PROBLEM</span>
+              <span class="problem-band-title">题目</span>
+            </div>
+            <div class="problem-body" id="timeline-problem-body">
+              <p>运动员从 10 m 跳台由静止下落，忽略空气阻力，重力加速度取 $9.8\ \mathrm{m/s^2}$。设下落时间为 $t$ s，离水面高度为 $h$ m，写出 $h$ 关于 $t$ 的函数关系，并求入水时间。</p>
+              <p class="problem-task">实验：拖动时间轴，把 $h-t$ 图像上的点与 3D 运动员位置对应起来。</p>
+            </div>
+          </section>
+
+          <div class="studio">
+            <div class="scene-panel panel">
+              <div class="scene-glow scene-glow-timeline" aria-hidden="true"></div>
+              <div class="three-stage" id="stage-timeline"></div>
+
+              <div class="scene-topline">
+                <span class="live-badge"><i class="live-dot"></i>实时同步 · h-t 图像</span>
+                <button class="mini-btn" id="timeline-view" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2.3 7.7M4 4v6h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  重置视角
+                </button>
+              </div>
+
+              <nav class="scene-switch" aria-label="运动情景">
+                <button class="scene-pill is-active" data-scenario="dive" type="button">10 m 跳台</button>
+                <button class="scene-pill" data-scenario="firework" type="button">烟花升空</button>
+                <button class="scene-pill" data-scenario="brake" type="button">汽车刹车</button>
+              </nav>
+
+              <div class="time-readout glass">
+                <span>t</span>
+                <strong id="timeline-hud-time">0.00</strong>
+                <em>s</em>
+              </div>
+
+              <div class="scene-metrics">
+                <div class="metric"><span id="timeline-hud-label">离水面高度 h</span><strong id="timeline-hud-value">10.00 m</strong></div>
+                <div class="metric"><span>瞬时速度</span><strong id="timeline-hud-velocity">0.00 m/s</strong></div>
+                <div class="metric"><span>状态</span><strong id="timeline-hud-state">准备</strong></div>
+              </div>
+
+              <div class="stage-hint">曲线上的每一点 (t, h)，对应场景中同一时刻的真实位置</div>
+            </div>
+
+
+            <aside class="teach-panel panel">
+              <div class="teach-intro">
+                <div>
+                  <span class="mini-label">MOTION TIMELINE</span>
+                  <h2 id="timeline-title">10 m 跳台</h2>
+                </div>
+                <span class="unit-chip">g = 9.8 m/s²</span>
+              </div>
+
+
+              <div class="card chart-card">
+                <div class="card-head">
+                  <div>
+                    <span class="mini-label">GRAPH ⇄ MOTION</span>
+                    <h3 id="timeline-chart-title">高度—时间图像 h-t</h3>
+                  </div>
+                  <span class="chart-live"><i></i>同步</span>
+                </div>
+                <canvas id="timeline-chart" aria-label="高度时间图像"></canvas>
+                <p class="chart-note">竖直虚线指示当前时刻，圆点与 3D 场景中的运动物体同步。</p>
+              </div>
+
+
+              <div class="card">
+                <div class="timeline-controls">
+                  <button class="play-btn" id="timeline-play" type="button" aria-label="播放">
+                    <svg class="icon-play" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m8 5 11 7-11 7V5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                    <svg class="icon-pause" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                  </button>
+                  <div class="time-slider-wrap">
+                    <div class="control-label"><span class="ctrl-name">时间 t</span><output class="ctrl-value" id="timeline-time-val">0.00 s</output></div>
+                    <input class="range" id="timeline-time" type="range" min="0" max="1.43" step="0.01" value="0" aria-label="时间">
+                  </div>
+                  <button class="mini-icon-btn" id="timeline-reset" type="button" aria-label="重置时间">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2.3 7.7M4 4v6h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                </div>
+                <p class="timeline-desc" id="timeline-desc">运动员从 10 m 跳台自由下落，h-t 图像是一条开口向下的抛物线。</p>
+              </div>
+
+
+              <div class="card formula-card">
+                <span class="mini-label">MODEL</span>
+                <div class="formula-box formula-center" id="timeline-formula"></div>
+                <div class="mini-stats">
+                  <div><span>总时长</span><strong id="timeline-total">—</strong></div>
+                  <div><span>最大高度</span><strong id="timeline-peak">—</strong></div>
+                  <div><span>频闪间隔</span><strong>0.20 s</strong></div>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- 最值工坊 -->
+        <section class="module-panel" data-module="optimize">
+          <section class="problem-band is-active" data-opt="garden" aria-label="题目">
+            <div class="problem-band-head">
+              <span class="mini-label">PROBLEM</span>
+              <span class="problem-band-title">题目</span>
+            </div>
+            <div class="problem-body">
+              <p>用长为 $L$ 的篱笆靠墙围一块矩形菜园，墙的一边不需要篱笆。设菜园宽为 $x$，求面积 $S$ 关于 $x$ 的函数，以及面积最大时的宽和长。</p>
+              <p class="problem-task">实验：拖动控制点，比较不同宽度下的面积变化。</p>
+            </div>
+          </section>
+
+          <section class="problem-band" data-opt="window" aria-label="题目">
+            <div class="problem-band-head">
+              <span class="mini-label">PROBLEM</span>
+              <span class="problem-band-title">题目</span>
+            </div>
+            <div class="problem-body">
+              <p>用长为 $L$ 的窗框材料制作一个上部为半圆、下部为矩形的窗户。设矩形宽为 $x$，求窗户采光面积 $A$ 关于 $x$ 的函数，以及面积最大时的尺寸。</p>
+              <p class="problem-task">实验：拖动控制点，观察矩形高度与半圆半径的同步变化。</p>
+            </div>
+          </section>
+
+          <section class="problem-band" data-opt="pricing" aria-label="题目">
+            <div class="problem-band-head">
+              <span class="mini-label">PROBLEM</span>
+              <span class="problem-band-title">题目</span>
+            </div>
+            <div class="problem-body">
+              <p>某商品每件成本 $c$ 元，原售价 60 元，每天可卖出 300 件。售价每上涨 1 元，日销量减少 10 件。设涨价 $n$ 元，求日利润 $W$ 关于 $n$ 的函数，以及利润最大时的售价。</p>
+              <p class="problem-task">实验：拖动价格点，比较单件利润与销量的乘积。</p>
+            </div>
+          </section>
+
+          <div class="studio">
+            <div class="scene-panel panel opt-scene-panel">
+              <div class="scene-glow scene-glow-garden" aria-hidden="true"></div>
+
+              <div class="scene-topline">
+                <span class="live-badge"><i class="live-dot"></i>拖动参数 · 即时最值</span>
+                <span class="drag-hint"><i></i>拖动图中的橙色控制点</span>
+              </div>
+
+              <nav class="scene-switch opt-switch" aria-label="最值问题">
+                <button class="scene-pill is-active" data-opt="garden" type="button">菜园围栏</button>
+                <button class="scene-pill" data-opt="window" type="button">窗框采光</button>
+                <button class="scene-pill" data-opt="pricing" type="button">商品定价</button>
+              </nav>
+
+              <div class="opt-visual is-active" data-opt="garden">
+                <svg id="garden-svg" viewBox="0 0 760 470" role="img" aria-label="菜园围栏互动示意图"></svg>
+              </div>
+              <div class="opt-visual" data-opt="window">
+                <svg id="window-svg" viewBox="0 0 760 470" role="img" aria-label="窗框采光互动示意图"></svg>
+              </div>
+              <div class="opt-visual" data-opt="pricing">
+                <svg id="pricing-svg" viewBox="0 0 760 470" role="img" aria-label="商品定价利润互动图像"></svg>
+              </div>
+
+              <div class="stage-hint">橙色控制点可直接拖动 · 二次函数顶点就是最优解</div>
+            </div>
+
+            <aside class="teach-panel panel">
+              <!-- 菜园 -->
+              <div class="opt-panel is-active" data-opt="garden">
+                <div class="teach-intro">
+                  <div>
+                    <span class="mini-label">GARDEN FENCE</span>
+                    <h2>菜园围栏</h2>
+                  </div>
+                  <span class="unit-chip">靠墙围三边</span>
+                </div>
+
+
+                <div class="card">
+                  <div class="card-head">
+                    <div><span class="mini-label">MODEL</span><h3>面积函数</h3></div>
+                    <span class="status-chip tone-teal" id="garden-badge">最大值</span>
+                  </div>
+                  <div class="formula-box formula-center" id="garden-formula"></div>
+                  <div class="stat-grid two">
+                    <div><span>当前面积 S</span><strong id="garden-area">50.00 m²</strong></div>
+                    <div><span>最优宽度 x*</span><strong id="garden-opt-x">5.00 m</strong></div>
+                    <div><span>最大面积</span><strong id="garden-opt-area">50.00 m²</strong></div>
+                    <div><span>此时菜园长</span><strong id="garden-opt-length">10.00 m</strong></div>
+                  </div>
+                </div>
+
+
+                <div class="card">
+                  <div class="control-row">
+                    <div class="control-label"><span class="ctrl-name">栅栏总长 L</span><output class="ctrl-value" id="garden-l-val">20.0 m</output></div>
+                    <input class="range" id="garden-l" type="range" min="12" max="30" step="0.5" value="20" aria-label="栅栏总长">
+                  </div>
+                  <div class="control-row">
+                    <div class="control-label"><span class="ctrl-name">菜园宽 x</span><output class="ctrl-value" id="garden-x-val">5.0 m</output></div>
+                    <input class="range range-amber" id="garden-x" type="range" min="1" max="10" step="0.1" value="5" aria-label="菜园宽">
+                    <div class="range-scale"><span>拖动或滑杆调整</span><span>L/4</span><span>L/2</span></div>
+                  </div>
+                </div>
+
+
+                <div class="card insight-card">
+                  <span class="mini-label">WHY</span>
+                  <p id="garden-note">周长固定时，靠墙矩形的面积由二次函数描述。配方后可得顶点，顶点横坐标就是取得最大面积的宽度。</p>
+                </div>
+              </div>
+
+              <!-- 窗框 -->
+              <div class="opt-panel" data-opt="window">
+                <div class="teach-intro">
+                  <div>
+                    <span class="mini-label">WINDOW LIGHT</span>
+                    <h2>窗框采光</h2>
+                  </div>
+                  <span class="unit-chip">矩形 + 半圆</span>
+                </div>
+
+
+                <div class="card">
+                  <div class="card-head">
+                    <div><span class="mini-label">MODEL</span><h3>采光面积</h3></div>
+                    <span class="status-chip tone-teal" id="window-badge">最大值</span>
+                  </div>
+                  <div class="formula-box formula-center" id="window-formula"></div>
+                  <div class="stat-grid two">
+                    <div><span>当前采光面积 A</span><strong id="window-area">4.48 m²</strong></div>
+                    <div><span>最优宽度 x*</span><strong id="window-opt-x">2.24 m</strong></div>
+                    <div><span>矩形高度 h</span><strong id="window-height">1.17 m</strong></div>
+                    <div><span>最大采光面积</span><strong id="window-opt-area">4.48 m²</strong></div>
+                  </div>
+                </div>
+
+
+                <div class="card">
+                  <div class="control-row">
+                    <div class="control-label"><span class="ctrl-name">窗框总长 L</span><output class="ctrl-value" id="window-l-val">8.0 m</output></div>
+                    <input class="range" id="window-l" type="range" min="6" max="12" step="0.2" value="8" aria-label="窗框总长">
+                  </div>
+                  <div class="control-row">
+                    <div class="control-label"><span class="ctrl-name">窗框宽 x</span><output class="ctrl-value" id="window-x-val">2.2 m</output></div>
+                    <input class="range range-amber" id="window-x" type="range" min="0.8" max="4" step="0.05" value="2.2" aria-label="窗框宽">
+                    <div class="range-scale"><span>宽 x</span><span>要保证矩高 &gt; 0</span><span>L/(1+π/2)</span></div>
+                  </div>
+                </div>
+
+
+                <div class="card insight-card">
+                  <span class="mini-label">WHY</span>
+                  <p>总周长约束把矩形高度 h 改写成宽度 x 的一次式，代入面积后得到二次函数。半圆面积也能写成 x² 的倍数。</p>
+                </div>
+              </div>
+
+              <!-- 定价 -->
+              <div class="opt-panel" data-opt="pricing">
+                <div class="teach-intro">
+                  <div>
+                    <span class="mini-label">PRICING</span>
+                    <h2>商品定价</h2>
+                  </div>
+                  <span class="unit-chip">利润最大化</span>
+                </div>
+
+
+                <div class="card">
+                  <div class="card-head">
+                    <div><span class="mini-label">MODEL</span><h3>利润函数</h3></div>
+                    <span class="status-chip tone-teal" id="pricing-badge">最大值</span>
+                  </div>
+                  <div class="formula-box formula-center" id="pricing-formula"></div>
+                  <div class="stat-grid two">
+                    <div><span>当前售价</span><strong id="pricing-price">65.00 元</strong></div>
+                    <div><span>当前销量</span><strong id="pricing-demand">250 件</strong></div>
+                    <div><span>当前利润 W</span><strong id="pricing-profit">6250 元</strong></div>
+                    <div><span>最优涨价 n*</span><strong id="pricing-opt-n">5.00 元</strong></div>
+                  </div>
+                </div>
+
+
+                <div class="card">
+                  <div class="control-row">
+                    <div class="control-label"><span class="ctrl-name">每件成本 c</span><output class="ctrl-value" id="pricing-cost-val">40.00 元</output></div>
+                    <input class="range" id="pricing-cost" type="range" min="30" max="52" step="1" value="40" aria-label="每件成本">
+                  </div>
+                  <div class="control-row">
+                    <div class="control-label"><span class="ctrl-name">涨价 n</span><output class="ctrl-value" id="pricing-n-val">5.00 元</output></div>
+                    <input class="range range-amber" id="pricing-n" type="range" min="0" max="20" step="0.5" value="5" aria-label="涨价金额">
+                    <div class="range-scale"><span>0 元</span><span>拖动图上的点</span><span>20 元</span></div>
+                  </div>
+                </div>
+
+
+                <div class="card insight-card">
+                  <span class="mini-label">WHY</span>
+                  <p>涨价会提高单件利润，却减少销量。两部分相乘得到开口向下的二次函数，顶点就是最大利润。</p>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+      </section>
+
+      <!-- ============================================================
+           05 · 高中衔接
+      ============================================================= -->
+      <section class="view" id="view-highschool">
+        <div class="view-head">
+          <div class="view-head-copy">
+            <span class="eyebrow"><i></i>初高衔接 · A 版必修一</span>
+            <h1>从初中抛物线，<em>到高中不等式。</em></h1>
+            <p>把“三个二次”放在同一张图上；再走进斜抛运动，看速度如何分解，轨迹如何被频闪记录。</p>
+          </div>
+          <nav class="subnav" aria-label="高中衔接切换">
+            <button class="sub-btn is-active" data-panel="threequad" type="button"><span>01</span>三个二次</button>
+            <button class="sub-btn" data-panel="oblique" type="button"><span>02</span>斜抛运动</button>
+          </nav>
+        </div>
+
+        <!-- 三个二次 -->
+        <section class="module-panel is-visible" data-module="threequad">
+          <section class="problem-band" aria-label="题目">
+            <div class="problem-band-head">
+              <span class="mini-label">PROBLEM</span>
+              <span class="problem-band-title">题目</span>
+            </div>
+            <div class="problem-body">
+              <p>已知二次函数 $y=a(x-h)^2+k$（$a\ne 0$）。结合抛物线与 $x$ 轴的位置关系，讨论方程 $y=0$ 的实根个数，并分别写出 $y>0$、$y=0$、$y<0$ 的解集。</p>
+              <p class="problem-task">实验：调节 $a$、$h$、$k$ 并切换不等式方向，观察解集与图象的对应关系。</p>
+            </div>
+          </section>
+
+          <div class="studio">
+            <div class="scene-panel panel tq-panel">
+              <div class="scene-glow scene-glow-tq" aria-hidden="true"></div>
+              <div class="two-d-stage">
+                <canvas id="tq-canvas" aria-label="二次函数与不等式解集图像"></canvas>
+              </div>
+
+              <div class="scene-topline">
+                <span class="live-badge"><i class="live-dot"></i>三个二次 · 同屏联动</span>
+                <span class="drag-hint"><i></i>调整 k 让图象穿过 x 轴</span>
+              </div>
+
+              <div class="scene-formula glass" id="tq-case-chip">Δ &gt; 0 · 两个交点</div>
+
+              <div class="scene-metrics">
+                <div class="metric"><span>方程实根</span><strong id="tq-hud-roots">—</strong></div>
+                <div class="metric"><span>不等式方向</span><strong id="tq-hud-sign">y &gt; 0</strong></div>
+                <div class="metric"><span>解集状态</span><strong id="tq-hud-solution">—</strong></div>
+              </div>
+
+              <div class="stage-hint">绿色区域是满足不等式的 x 范围 · 亮色曲线段满足 y 的符号</div>
+            </div>
+
+            <aside class="teach-panel panel">
+              <div class="teach-intro">
+                <div>
+                  <span class="mini-label">THREE QUADRATICS</span>
+                  <h2>三个二次</h2>
+                </div>
+                <span class="unit-chip">函数 · 方程 · 不等式</span>
+              </div>
+
+
+              <div class="teach-duo">
+              <div class="card">
+                <div class="card-head">
+                  <div><span class="mini-label">LINKAGE</span><h3>图象 ⇄ 方程 ⇄ 解集</h3></div>
+                  <span class="status-chip tone-amber" id="tq-delta-badge">Δ &gt; 0</span>
+                </div>
+
+                <div class="tq-link-list">
+                  <div class="tq-link-item">
+                    <span class="tq-link-index">①</span>
+                    <div><span>二次函数</span><div class="formula-inline" id="tq-link-equation"></div></div>
+                  </div>
+                  <div class="tq-link-item">
+                    <span class="tq-link-index">②</span>
+                    <div><span>对应方程</span><div class="formula-inline" id="tq-link-roots"></div></div>
+                  </div>
+                  <div class="tq-link-item is-emphasis">
+                    <span class="tq-link-index">③</span>
+                    <div><span>不等式解集</span><div class="formula-inline" id="tq-link-solution"></div></div>
+                  </div>
+                </div>
+              </div>
+
+
+              <div class="card">
+                <div class="control-row compact">
+                  <div class="control-label"><span class="ctrl-name"><i class="ctrl-dot dot-a"></i>二次项系数 a</span><output class="ctrl-value" id="tq-a-val">1.0</output></div>
+                  <input class="range" id="tq-a" type="range" min="-2" max="2" step="0.1" value="1" aria-label="二次项系数 a">
+                </div>
+                <div class="control-row compact">
+                  <div class="control-label"><span class="ctrl-name"><i class="ctrl-dot dot-h"></i>顶点横坐标 h</span><output class="ctrl-value" id="tq-h-val">0.0</output></div>
+                  <input class="range" id="tq-h" type="range" min="-4" max="4" step="0.1" value="0" aria-label="顶点横坐标 h">
+                </div>
+                <div class="control-row compact">
+                  <div class="control-label"><span class="ctrl-name"><i class="ctrl-dot dot-k"></i>顶点纵坐标 k</span><output class="ctrl-value" id="tq-k-val">−2.0</output></div>
+                  <input class="range" id="tq-k" type="range" min="-5" max="5" step="0.1" value="-2" aria-label="顶点纵坐标 k">
+                </div>
+
+                <div class="segmented four" id="tq-sign" role="group" aria-label="不等式方向">
+                  <button class="seg-btn is-active" data-sign="gt" type="button">y &gt; 0</button>
+                  <button class="seg-btn" data-sign="lt" type="button">y &lt; 0</button>
+                  <button class="seg-btn" data-sign="ge" type="button">y ≥ 0</button>
+                  <button class="seg-btn" data-sign="le" type="button">y ≤ 0</button>
+                </div>
+
+                <div class="preset-row tight">
+                  <button class="chip-btn tq-case" data-case="two" type="button">两个实根</button>
+                  <button class="chip-btn tq-case" data-case="one" type="button">一个实根</button>
+                  <button class="chip-btn tq-case" data-case="none" type="button">无实根</button>
+                </div>
+              </div>
+
+
+              </div>
+
+              <div class="card">
+                <span class="mini-label">SOLUTION SET</span>
+                <h3 class="tq-solution-title">解集</h3>
+                <div class="formula-box formula-center" id="tq-solution"></div>
+                <svg class="numberline" id="tq-numberline" viewBox="0 0 520 94" aria-label="解集数轴"></svg>
+                <p class="muted-note" id="tq-step">图象在 x 轴上方的部分，对应不等式 y &gt; 0 的解集。</p>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- 斜抛 -->
+        <section class="module-panel" data-module="oblique">
+          <section class="problem-band" aria-label="题目">
+            <div class="problem-band-head">
+              <span class="mini-label">PROBLEM</span>
+              <span class="problem-band-title">题目</span>
+            </div>
+            <div class="problem-body">
+              <p>以初速度 $v_0$、抛射角 $\theta$ 斜向上抛出一物体，忽略空气阻力，重力加速度为 $g$。写出水平速度 $v_x$、竖直速度 $v_y$ 随时间 $t$ 变化的表达式，并求射程和最大高度。</p>
+              <p class="problem-task">实验：改变 $\theta$ 与 $v_0$，对照频闪点和速度分解箭头观察运动。</p>
+            </div>
+          </section>
+
+          <div class="studio">
+            <div class="scene-panel panel">
+              <div class="scene-glow scene-glow-physics" aria-hidden="true"></div>
+              <div class="three-stage" id="stage-oblique"></div>
+
+              <div class="scene-topline">
+                <span class="live-badge"><i class="live-dot"></i>斜抛运动 · 频闪轨迹</span>
+                <button class="mini-btn" id="ob-view" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2.3 7.7M4 4v6h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  重置视角
+                </button>
+              </div>
+
+              <div class="vector-legend">
+                <span><i class="vec-line vec-x"></i>vₓ</span>
+                <span><i class="vec-line vec-y"></i>vᵧ</span>
+                <span><i class="vec-line vec-r"></i>v</span>
+              </div>
+
+              <div class="time-readout glass">
+                <span>t</span>
+                <strong id="ob-hud-t">0.00</strong>
+                <em>s</em>
+              </div>
+
+              <div class="scene-metrics">
+                <div class="metric"><span>水平速度 vₓ</span><strong id="ob-hud-vx">—</strong></div>
+                <div class="metric"><span>竖直速度 vᵧ</span><strong id="ob-hud-vy">—</strong></div>
+                <div class="metric"><span>合速度 v</span><strong id="ob-hud-v">—</strong></div>
+              </div>
+
+              <div class="stage-hint">频闪间隔 Δt = 0.20 s · 水平间距相等，竖直间距不断变化</div>
+            </div>
+
+            <aside class="teach-panel panel">
+              <div class="teach-intro">
+                <div>
+                  <span class="mini-label">PROJECTILE PHYSICS</span>
+                  <h2>斜抛运动</h2>
+                </div>
+                <span class="unit-chip">速度分解</span>
+              </div>
+
+
+              <div class="card formula-card">
+                <span class="mini-label">DECOMPOSITION</span>
+                <div class="formula-box formula-center">
+                  \[
+                    x=v_0\cos\theta\,t,\qquad y=v_0\sin\theta\,t-\frac12gt^2
+                  \]
+                </div>
+                <div class="formula-box formula-soft">
+                  \[
+                    v_x=v_0\cos\theta,\qquad v_y=v_0\sin\theta-gt
+                  \]
+                </div>
+                <div class="stat-grid two">
+                  <div><span>水平射程</span><strong id="ob-range">—</strong></div>
+                  <div><span>最大高度</span><strong id="ob-apex">—</strong></div>
+                  <div><span>飞行时间</span><strong id="ob-duration">—</strong></div>
+                  <div><span>频闪点数</span><strong id="ob-strobe-count">—</strong></div>
+                </div>
+              </div>
+
+
+              <div class="card ctrl-grid">
+                <div class="control-row">
+                  <div class="control-label"><span class="ctrl-name"><i class="ctrl-dot dot-a"></i>抛射角 θ</span><output class="ctrl-value" id="ob-angle-val">50°</output></div>
+                  <input class="range" id="ob-angle" type="range" min="15" max="80" step="1" value="50" aria-label="抛射角">
+                </div>
+                <div class="control-row">
+                  <div class="control-label"><span class="ctrl-name"><i class="ctrl-dot dot-k"></i>初速度 v₀</span><output class="ctrl-value" id="ob-speed-val">12.0 m/s</output></div>
+                  <input class="range" id="ob-speed" type="range" min="8" max="18" step="0.5" value="12" aria-label="初速度">
+                </div>
+
+                <div class="timeline-controls">
+                  <button class="play-btn" id="ob-play" type="button" aria-label="播放">
+                    <svg class="icon-play" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m8 5 11 7-11 7V5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                    <svg class="icon-pause" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                  </button>
+                  <div class="time-slider-wrap">
+                    <div class="control-label"><span class="ctrl-name">时间 t</span><output class="ctrl-value" id="ob-time-val">0.00 s</output></div>
+                    <input class="range" id="ob-time" type="range" min="0" max="1.88" step="0.01" value="0" aria-label="时间">
+                  </div>
+                  <button class="mini-icon-btn" id="ob-reset" type="button" aria-label="重置">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2.3 7.7M4 4v6h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                </div>
+
+                <div class="switch-row">
+                  <label class="switch-label"><input id="ob-strobe" type="checkbox" checked><span class="switch"></span>显示频闪点</label>
+                  <label class="switch-label"><input id="ob-vectors" type="checkbox" checked><span class="switch"></span>显示速度分解</label>
+                </div>
+              </div>
+
+
+              <div class="card insight-card">
+                <span class="mini-label">OBSERVATION</span>
+                <p id="ob-note">水平方向做匀速直线运动，频闪点的水平间距保持不变；竖直方向做匀变速运动，越靠近最高点，竖直间距越小。</p>
+              </div>
+            </aside>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <span>二次函数 · 3D 交互课件</span>
+      <span>人教版九年级上册 · 第二十二章</span>
+      <span class="offline-tag"><i></i>本地离线运行</span>
+    </footer>
+  </div>
+
+  <!-- ================= MathJax 配置（本地文件） ================= -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        tags: 'none'
+      },
+      svg: { fontCache: 'local', scale: 1.02 },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+        enableMenu: false
+      },
+      startup: {
+        typeset: true
+      }
+    };
+  </script>
+
+  <!-- 本地依赖：无需联网、无需服务器 -->
+  <script src="vendor/three/three.min.js"></script>
+  <script src="vendor/three/OrbitControls.js"></script>
+  <script src="vendor/mathjax/tex-svg.js"></script>
+
+  <!-- 应用脚本：按依赖顺序加载 -->
+  <script src="js/utils.js"></script>
+  <script src="js/modules/basics.js"></script>
+  <script src="js/modules/roots.js"></script>
+  <script src="js/modules/basketball.js"></script>
+  <script src="js/modules/bridge.js"></script>
+  <script src="js/modules/timeline.js"></script>
+  <script src="js/modules/optimize.js"></script>
+  <script src="js/modules/threequad.js"></script>
+  <script src="js/modules/oblique.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
